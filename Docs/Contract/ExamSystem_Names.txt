@@ -1,0 +1,74 @@
+EXAM SYSTEM - NAMES ONLY
+
+TABLES  (17)-----------------------------
+ITI                          M1
+Branch                       M1
+Department                   M1
+Instructor                   M1
+
+Question                     M2
+Choice                       M2
+Model_Answer                 M2
+
+Student                      M3
+Course                       M3
+Topic                        M3
+Instructor_Course            M3
+Student_Course               M3
+
+Question_Type                M4
+Exam                         M4
+Exam_Question                M4
+Student_Exam                 M4
+Student_Answer               M4
+
+
+CRUD STORED PROCEDURES  (68)
+-------------------------------
+
+-- M1 --
+sp_ITI_Select -- sp_ITI_Insert -- sp_ITI_Update -- sp_ITI_Delete
+sp_Branch_Select -- sp_Branch_Insert -- sp_Branch_Update -- sp_Branch_Delete
+sp_Department_Select -- sp_Department_Insert -- sp_Department_Update -- sp_Department_Delete
+sp_Instructor_Select -- sp_Instructor_Insert -- sp_Instructor_Update -- sp_Instructor_Delete
+
+--- M2 ---
+sp_Question_Select -- sp_Question_Insert -- sp_Question_Update -- sp_Question_Delete
+sp_Choice_Select -- sp_Choice_Insert -- sp_Choice_Update -- sp_Choice_Delete
+sp_Model_Answer_Select -- sp_Model_Answer_Insert -- sp_Model_Answer_Update -- sp_Model_Answer_Delete
+
+--- M3 ---
+sp_Student_Select -- sp_Student_Insert -- sp_Student_Update -- sp_Student_Delete
+sp_Course_Select -- sp_Course_Insert -- sp_Course_Update -- sp_Course_Delete
+sp_Topic_Select -- sp_Topic_Insert -- sp_Topic_Update -- sp_Topic_Delete
+sp_Instructor_Course_Select -- sp_Instructor_Course_Insert -- sp_Instructor_Course_Update -- sp_Instructor_Course_Delete
+sp_Student_Course_Select -- sp_Student_Course_Insert -- sp_Student_Course_Update -- sp_Student_Course_Delete
+
+--- M4 ---
+sp_Question_Type_Select -- sp_Question_Type_Insert -- sp_Question_Type_Update -- sp_Question_Type_Delete
+sp_Exam_Select -- sp_Exam_Insert -- sp_Exam_Update -- sp_Exam_Delete
+sp_Exam_Question_Select -- sp_Exam_Question_Insert -- sp_Exam_Question_Update -- sp_Exam_Question_Delete
+sp_Student_Exam_Select -- sp_Student_Exam_Insert -- sp_Student_Exam_Update -- sp_Student_Exam_Delete
+sp_Student_Answer_Select -- sp_Student_Answer_Insert -- sp_Student_Answer_Update -- sp_Student_Answer_Delete
+
+
+EXAM STORED PROCEDURES  (owner: M2)
+----------------------------------
+sp_Exam_Generate
+sp_Exam_SubmitAnswers
+sp_Exam_Correct
+
+
+REPORT STORED PROCEDURES  (owner: M3)
+------------------------------------
+sp_Report_StudentsByDept      -- Student info by department number
+sp_Report_StudentGrades       -- A student's grade (%) in all courses
+sp_Report_InstructorCourses   -- Courses an instructor teaches + number of students per course
+sp_Report_CourseTopics        -- Topics of a course
+sp_Report_ExamQuestions
+sp_Report_StudentExamAnswers
+
+VIEW / TYPE
+-----------------------------
+vw_Student_Grade        (owner: M1)
+dbo.AnswerList          (owner: M2)
