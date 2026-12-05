@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Mapping" id="map1">
-    <mxGraphModel dx="3323" dy="2529" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="3406" pageHeight="1744" math="0" shadow="0" adaptiveColors="auto">
+    <mxGraphModel dx="741" dy="875" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="3406" pageHeight="1744" math="0" shadow="0" adaptiveColors="auto">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -209,19 +209,10 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="t_Model_Answer" parent="1" style="text;html=1;align=left;verticalAlign=bottom;fontSize=14;fontStyle=1;fontColor=#111111;" value="Model_Answer" vertex="1">
-          <mxGeometry height="22" width="144" x="2210" y="1428" as="geometry" />
+          <mxGeometry height="22" width="144" x="2273" y="1416" as="geometry" />
         </mxCell>
-        <mxCell id="c_Model_Answer_0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;fontStyle=4;" value="Answer_ID" vertex="1">
-          <mxGeometry height="38" width="150" x="2210" y="1450" as="geometry" />
-        </mxCell>
-        <mxCell id="c_Model_Answer_1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;" value="Question_ID" vertex="1">
+        <mxCell id="c_Model_Answer_1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;" value="&lt;u&gt;Question_ID&lt;/u&gt;" vertex="1">
           <mxGeometry height="38" width="150" x="2360" y="1450" as="geometry" />
-        </mxCell>
-        <mxCell id="u_Model_Answer_1" edge="1" parent="1" style="endArrow=none;html=1;dashed=1;dashPattern=2 3;strokeWidth=1.5;strokeColor=#111111;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="2396.5" y="1479" as="sourcePoint" />
-            <mxPoint x="2473.5" y="1479" as="targetPoint" />
-          </mxGeometry>
         </mxCell>
         <mxCell id="c_Model_Answer_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;" value="Correct_Choice_ID" vertex="1">
           <mxGeometry height="38" width="150" x="2510" y="1450" as="geometry" />
@@ -269,37 +260,43 @@
           <mxGeometry height="38" width="150" x="1600" y="1240" as="geometry" />
         </mxCell>
         <mxCell id="t_Student_Exam" parent="1" style="text;html=1;align=left;verticalAlign=bottom;fontSize=14;fontStyle=1;fontColor=#111111;" value="Student_Exam" vertex="1">
-          <mxGeometry height="22" width="144" x="50" y="1008" as="geometry" />
-        </mxCell>
-        <mxCell id="c_Student_Exam_0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;fontStyle=4;" value="Student_Exam_ID" vertex="1">
-          <mxGeometry height="38" width="150" x="50" y="1030" as="geometry" />
+          <mxGeometry height="22" width="144" x="266" y="971" as="geometry" />
         </mxCell>
         <mxCell id="c_Student_Exam_1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;" value="Score" vertex="1">
-          <mxGeometry height="38" width="150" x="200" y="1030" as="geometry" />
+          <mxGeometry height="38" width="150" x="657" y="1008" as="geometry" />
         </mxCell>
-        <mxCell id="c_Student_Exam_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;" value="Student_ID" vertex="1">
-          <mxGeometry height="38" width="150" x="350" y="1030" as="geometry" />
+        <mxCell id="c_Student_Exam_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;" value="&lt;u&gt;Student_ID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="38" width="150" x="357" y="1008" as="geometry" />
         </mxCell>
         <mxCell id="u_Student_Exam_2" edge="1" parent="1" style="endArrow=none;html=1;dashed=1;dashPattern=2 3;strokeWidth=1.5;strokeColor=#111111;">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="390" y="1059" as="sourcePoint" />
-            <mxPoint x="460" y="1059" as="targetPoint" />
+            <mxPoint x="397" y="1037" as="sourcePoint" />
+            <mxPoint x="467" y="1037" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c_Student_Exam_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;" value="Exam_ID" vertex="1">
-          <mxGeometry height="38" width="150" x="500" y="1030" as="geometry" />
+        <mxCell id="c_Student_Exam_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;" value="&lt;u&gt;Exam_ID&lt;/u&gt;" vertex="1">
+          <mxGeometry height="38" width="150" x="507" y="1008" as="geometry" />
         </mxCell>
         <mxCell id="u_Student_Exam_3" edge="1" parent="1" style="endArrow=none;html=1;dashed=1;dashPattern=2 3;strokeWidth=1.5;strokeColor=#111111;">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="550.5" y="1059" as="sourcePoint" />
-            <mxPoint x="599.5" y="1059" as="targetPoint" />
+            <mxPoint x="557.5" y="1037" as="sourcePoint" />
+            <mxPoint x="606.5" y="1037" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="t_Student_Answer" parent="1" style="text;html=1;align=left;verticalAlign=bottom;fontSize=14;fontStyle=1;fontColor=#111111;" value="Student_Answer" vertex="1">
-          <mxGeometry height="22" width="162" x="390" y="1428" as="geometry" />
+          <mxGeometry height="22" width="162" x="201" y="1405" as="geometry" />
         </mxCell>
-        <mxCell id="c_Student_Answer_0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;fontStyle=4;" value="Student_Exam_ID" vertex="1">
+        <mxCell id="rUIpdht8Hm2wimt8_G7C-4" edge="1" parent="1" source="c_Student_Answer_0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="c_Student_Exam_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rUIpdht8Hm2wimt8_G7C-5" edge="1" parent="1" source="c_Student_Answer_0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="c_Exam_Question_0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Student_Answer_0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;fontStyle=4;" value="Exam_ID" vertex="1">
           <mxGeometry height="38" width="150" x="390" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="rUIpdht8Hm2wimt8_G7C-12" edge="1" parent="1" source="c_Student_Answer_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="c_Exam_Question_1">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c_Student_Answer_1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;fontStyle=4;" value="Question_ID" vertex="1">
           <mxGeometry height="38" width="150" x="540" y="1450" as="geometry" />
@@ -454,15 +451,6 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e14" edge="1" parent="1" source="c_Student_Answer_0" style="html=1;rounded=0;endArrow=classic;endFill=1;endSize=7;strokeColor=#444444;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=1;entryDx=0;entryDy=0;" target="c_Student_Exam_0">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="465" y="1502" />
-              <mxPoint x="122" y="1502" />
-              <mxPoint x="125" y="1082" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
         <mxCell id="e15" edge="1" parent="1" source="c_Choice_2" style="html=1;rounded=0;endArrow=classic;endFill=1;endSize=7;strokeColor=#444444;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2000;entryY=1;entryDx=0;entryDy=0;" target="c_Question_0">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -533,13 +521,22 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e22" edge="1" parent="1" source="c_Student_Answer_1" style="html=1;rounded=0;endArrow=classic;endFill=1;endSize=7;strokeColor=#444444;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8000;entryY=1;entryDx=0;entryDy=0;" target="c_Question_0">
+        <mxCell id="rUIpdht8Hm2wimt8_G7C-3" edge="1" parent="1" source="rUIpdht8Hm2wimt8_G7C-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="c_Student_Exam_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rUIpdht8Hm2wimt8_G7C-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#111111;fontStyle=4;" value="Student_ID" vertex="1">
+          <mxGeometry height="38" width="150" x="240" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="rUIpdht8Hm2wimt8_G7C-13" edge="1" parent="1" style="endArrow=none;html=1;dashed=1;dashPattern=2 3;strokeWidth=1.5;strokeColor=#111111;">
           <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="615" y="1502" />
-              <mxPoint x="2072" y="1502" />
-              <mxPoint x="2070" y="1082" />
-            </Array>
+            <mxPoint x="2381" y="1481" as="sourcePoint" />
+            <mxPoint x="2500" y="1481" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rUIpdht8Hm2wimt8_G7C-14" edge="1" parent="1" style="endArrow=none;html=1;dashed=1;dashPattern=2 3;strokeWidth=1.5;strokeColor=#111111;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="264" y="1479" as="sourcePoint" />
+            <mxPoint x="678.94" y="1482.38" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>
