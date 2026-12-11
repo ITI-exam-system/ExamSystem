@@ -80,6 +80,7 @@ EXAM STORED PROCEDURES
 sp_Exam_Generate @Course_ID int,@TF_Count int,@MCQ_Count int,@Duration int = 60,@New_Exam_ID int = null output
 sp_Exam_SubmitAnswers @Student_Name nvarchar(100),@Exam_ID int,@Answers dbo.Answer_List readonly
 sp_Exam_Correct @Student_Name nvarchar(100),@Exam_ID int
+sp_Exam_GetQuestions @Exam_ID int
 
 
 

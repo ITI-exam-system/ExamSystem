@@ -166,8 +166,7 @@ go
    Compares answers with model answers, stores the score, and returns
    the score, total degree, percentage and a question-by-question review.
    --------------------------------------------------------------------- */
-
-create procedure dbo.sp_Exam_Correct @Student_Name nvarchar(100),@Exam_ID int
+create or alter procedure dbo.sp_Exam_Correct @Student_Name nvarchar(100),@Exam_ID int
 as
 begin
     set nocount on;
@@ -184,6 +183,14 @@ begin
     if not exists (select 1 from dbo.Student_Exam where Student_ID = @Student_ID and Exam_ID = @Exam_ID)
         throw 50051, N'No submission found for this student and exam.', 1;
 
+    -- every question in the exam must have a model answer before correcting
+    if exists (select 1
+               from dbo.Exam_Question eq
+               where eq.Exam_ID = @Exam_ID
+                 and not exists (select 1 from dbo.Model_Answer ma
+                                 where ma.Question_ID = eq.Question_ID))
+        throw 50052, N'Correction stopped: some questions in this exam have no model answer.', 1;
+
     select @Total = Total_Degree from dbo.Exam where Exam_ID = @Exam_ID;
 
     select @Score = SUM(case when sa.Selected_Choice_ID = ma.Correct_Choice_ID then q.Grade else 0 end)
@@ -199,14 +206,16 @@ begin
     set Score = @Score
     where Student_ID = @Student_ID and Exam_ID = @Exam_ID;
 
-    select @Student_Name as Student_Name,@Exam_ID as Exam_ID,@Score as Score,
-    @Total as Total_Degree,@Percentage as Percentage;
+    select @Student_Name as Student_Name,
+           @Exam_ID as Exam_ID,
+           @Score as Score,
+           @Total as Total_Degree,
+           @Percentage as Percentage;
 
-    select q.Question_ID,q.Question_Text,
-    sc.Choice_Text as Selected_Answer,
-    mc.Choice_Text as Correct_Answer,
-      case when sa.Selected_Choice_ID = ma.Correct_Choice_ID then 1 
-      else 0 end as Is_Correct
+    select q.Question_ID, q.Question_Text,
+           sc.Choice_Text as Selected_Answer,
+           mc.Choice_Text as Correct_Answer,
+           case when sa.Selected_Choice_ID = ma.Correct_Choice_ID then 1 else 0 end as Is_Correct
     from dbo.Student_Answer sa
     join dbo.Exam_Question eq on eq.Exam_ID = sa.Exam_ID and eq.Question_ID = sa.Question_ID
     join dbo.Question q on q.Question_ID = sa.Question_ID
@@ -216,4 +225,38 @@ begin
     where sa.Student_ID = @Student_ID and sa.Exam_ID = @Exam_ID
     order by eq.Question_Order;
 end;
+go
+
+-- =====================================================================
+-- 1) NEW: sp_Exam_GetQuestions
+--    returns the exam questions and choices for the student GUI
+--    no Is_Correct, no Model_Answer join, no correct-answer info
+-- =====================================================================
+create or alter procedure dbo.sp_Exam_GetQuestions @Exam_ID int
+as
+begin
+    set nocount on;
+    if not exists (select 1 from dbo.Exam where Exam_ID = @Exam_ID)
+        throw 50060, N'Exam does not exist.', 1;
+
+    -- result set 1: exam header
+    select e.Exam_ID,e.Course_ID,c.Course_Name,e.Total_Degree,e.Duration
+    from dbo.Exam e
+    join dbo.Course c on c.Course_ID = e.Course_ID
+    where e.Exam_ID = @Exam_ID;
+
+    -- result set 2: questions in exam order
+    select eq.Question_Order,q.Question_ID,q.Question_Text,q.Grade, qt.Type_Name
+    from dbo.Exam_Question eq
+    join dbo.Question q on q.Question_ID = eq.Question_ID
+    join dbo.Question_Type qt on qt.Type_ID = q.Type_ID
+    where eq.Exam_ID = @Exam_ID
+    order by eq.Question_Order;
+
+    -- result set 3: choices of those questions (no correctness info)
+    select c.Question_ID,c.Choice_ID,c.Choice_Text
+    from dbo.Choice c
+    where c.Question_ID in (select Question_ID from dbo.Exam_Question where Exam_ID = @Exam_ID)
+    order by c.Question_ID, c.Choice_ID;
+end
 go

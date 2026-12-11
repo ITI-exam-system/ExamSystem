@@ -33,19 +33,21 @@ end
 go
 
 --Model Update Stored Procedure
-create procedure dbo.sp_Model_Answer_Update @Question_ID int,@Correct_Choice_ID int
+create or alter procedure dbo.sp_Model_Answer_Update @Question_ID int,@Correct_Choice_ID int
 as
 begin
     set nocount on;
     if not exists (select 1 from dbo.Model_Answer where Question_ID = @Question_ID)
         throw 50023, N'This question has no model answer yet; use insert.', 1;
+    if exists (select 1 from dbo.Student_Answer where Question_ID = @Question_ID)
+        throw 50025, N'This question has student answers; its model answer cannot be changed.', 1;
     if not exists (select 1 from dbo.Choice where Choice_ID = @Correct_Choice_ID and Question_ID = @Question_ID)
         throw 50022, N'The correct choice does not belong to this question.', 1;
 
     update dbo.Model_Answer
     set Correct_Choice_ID = @Correct_Choice_ID
     where Question_ID = @Question_ID;
-end
+end;
 go
 
 --Model Delete Stored Procedure

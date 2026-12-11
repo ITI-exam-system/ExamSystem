@@ -60,12 +60,17 @@ end
 go
 
 --Choice Delete Stored Procedure
-create procedure dbo.sp_Choice_Delete @Choice_ID int
+
+create or alter procedure dbo.sp_Choice_Delete @Choice_ID int
 as
 begin
     set nocount on;
-    if not exists (select 1 from dbo.Choice where Choice_ID = @Choice_ID)
+    declare @Question_ID int;
+    select @Question_ID = Question_ID from dbo.Choice where Choice_ID = @Choice_ID;
+    if @Question_ID is null
         throw 50013, N'Choice does not exist.', 1;
+    if exists (select 1 from dbo.Exam_Question where Question_ID = @Question_ID)
+        throw 50016, N'The question is used in an exam; its choices cannot be deleted.', 1;
     if exists (select 1 from dbo.Model_Answer where Correct_Choice_ID = @Choice_ID)
         throw 50014, N'This choice is the model answer; change the model answer first.', 1;
     if exists (select 1 from dbo.Student_Answer where Selected_Choice_ID = @Choice_ID)
