@@ -33,9 +33,30 @@ sp_Department_Select -- sp_Department_Insert -- sp_Department_Update -- sp_Depar
 sp_Instructor_Select -- sp_Instructor_Insert -- sp_Instructor_Update -- sp_Instructor_Delete
 
 --- M2 ---
-sp_Question_Select -- sp_Question_Insert -- sp_Question_Update -- sp_Question_Delete
-sp_Choice_Select -- sp_Choice_Insert -- sp_Choice_Update -- sp_Choice_Delete
-sp_Model_Answer_Select -- sp_Model_Answer_Insert -- sp_Model_Answer_Update -- sp_Model_Answer_Delete
+
+- QUESTION CRUD
+
+-sp_Question_Select @Question_ID int = null,@Course_ID int = null
+-sp_Question_Insert @Question_Text nvarchar(500),@Grade int,@Type_ID int,@Course_ID int,
+@New_Question_ID int = null output
+-sp_Question_Update  @Question_ID int,@Question_Text nvarchar(500),@Grade int,@Type_ID int,@Course_ID int
+-sp_Question_Delete @Question_ID int
+
+- CHOICE CRUD
+
+-sp_Choice_Select @Choice_ID int = null,@Question_ID int = null
+-sp_Choice_Insert @Choice_Text nvarchar(300),@Question_ID int,@New_Choice_ID int = null output
+-sp_Choice_Update @Choice_ID int,@Choice_Text nvarchar(300)
+-sp_Choice_Delete @Choice_ID int
+
+- MODEL ANSWER CRUD
+
+-sp_Model_Answer_Select @Question_ID int = null
+-sp_Model_Answer_Insert @Question_ID int,@Correct_Choice_ID int
+-sp_Model_Answer_Update @Question_ID int,@Correct_Choice_ID int
+-sp_Model_Answer_Delete @Question_ID int
+
+
 
 --- M3 ---
 sp_Student_Select -- sp_Student_Insert -- sp_Student_Update -- sp_Student_Delete
@@ -54,9 +75,13 @@ sp_Student_Answer_Select -- sp_Student_Answer_Insert -- sp_Student_Answer_Update
 
 EXAM STORED PROCEDURES  (owner: M2)
 ----------------------------------
-sp_Exam_Generate
-sp_Exam_SubmitAnswers
-sp_Exam_Correct
+EXAM STORED PROCEDURES 
+
+sp_Exam_Generate @Course_ID int,@TF_Count int,@MCQ_Count int,@Duration int = 60,@New_Exam_ID int = null output
+sp_Exam_SubmitAnswers @Student_Name nvarchar(100),@Exam_ID int,@Answers dbo.Answer_List readonly
+sp_Exam_Correct @Student_Name nvarchar(100),@Exam_ID int
+sp_Exam_GetQuestions @Exam_ID int
+
 
 
 REPORT STORED PROCEDURES  (owner: M3)
