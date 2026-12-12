@@ -66,16 +66,41 @@ sp_Instructor_Course_Select -- sp_Instructor_Course_Insert -- sp_Instructor_Cour
 sp_Student_Course_Select -- sp_Student_Course_Insert -- sp_Student_Course_Update -- sp_Student_Course_Delete
 
 --- M4 ---
-sp_Question_Type_Select -- sp_Question_Type_Insert -- sp_Question_Type_Update -- sp_Question_Type_Delete
-sp_Exam_Select -- sp_Exam_Insert -- sp_Exam_Update -- sp_Exam_Delete
-sp_Exam_Question_Select -- sp_Exam_Question_Insert -- sp_Exam_Question_Update -- sp_Exam_Question_Delete
-sp_Student_Exam_Select -- sp_Student_Exam_Insert -- sp_Student_Exam_Update -- sp_Student_Exam_Delete
-sp_Student_Answer_Select -- sp_Student_Answer_Insert -- sp_Student_Answer_Update -- sp_Student_Answer_Delete
+
+1. **Question_Type**
+   - `sp_Question_Type_Select` --> Parameters: `@Type_ID INT = NULL` — Optional.
+   - `sp_Question_Type_Insert` --> Parameters: `@Type_ID INT`, `@Type_Name NVARCHAR(30)`.
+   - `sp_Question_Type_Update` --> Parameters: `@Type_ID INT`, `@Type_Name NVARCHAR(30)`.
+   - `sp_Question_Type_Delete` --> Parameters: `@Type_ID INT`.
+
+2. **Exam**
+   - `sp_Exam_Select` --> Parameters: `@Exam_ID INT = NULL`, `@Course_ID INT = NULL` — Both Optional.
+   - `sp_Exam_Insert` --> Parameters: `@Course_ID INT`, `@Model_No INT`, `@Total_Degree INT`, `@Duration INT`.
+   - `sp_Exam_Update` --> Parameters: `@Exam_ID INT`, `@Course_ID INT`, `@Model_No INT`, `@Total_Degree INT`, `@Duration INT`.
+   - `sp_Exam_Delete` --> Parameters: `@Exam_ID INT`.
+
+3. **Exam_Question**
+   - `sp_Exam_Question_Select` --> Parameters: `@Exam_ID INT = NULL`, `@Question_ID INT = NULL` — Both Optional.
+   - `sp_Exam_Question_Insert` --> Parameters: `@Exam_ID INT`, `@Question_ID INT`, `@Question_Order INT`.
+   - `sp_Exam_Question_Update` --> Parameters: `@Exam_ID INT`, `@Question_ID INT`, `@Question_Order INT`.
+   - `sp_Exam_Question_Delete` --> Parameters: `@Exam_ID INT`, `@Question_ID INT`.
+
+4. **Student_Exam**
+   - `sp_Student_Exam_Select` --> Parameters: `@Student_ID INT = NULL`, `@Exam_ID INT = NULL` — Both Optional.
+   - `sp_Student_Exam_Insert` --> Parameters: `@Student_ID INT`, `@Exam_ID INT`.
+   - `sp_Student_Exam_Update` --> Parameters: `@Student_ID INT`, `@Exam_ID INT`, `@Score INT`.
+   - `sp_Student_Exam_Delete` --> Parameters: `@Student_ID INT`, `@Exam_ID INT`.
+
+5. **Student_Answer**
+   - `sp_Student_Answer_Select` --> Parameters: `@Student_ID INT = NULL`, `@Exam_ID INT = NULL`, `@Question_ID INT = NULL` — All Optional.
+   - `sp_Student_Answer_Insert` --> Parameters: `@Student_ID INT`, `@Exam_ID INT`, `@Question_ID INT`, `@Selected_Choice_ID INT = NULL`.
+   - `sp_Student_Answer_Update` --> Parameters: `@Student_ID INT`, `@Exam_ID INT`, `@Question_ID INT`, `@Selected_Choice_ID INT = NULL`.
+   - `sp_Student_Answer_Delete` --> Parameters: `@Student_ID INT`, `@Exam_ID INT`, `@Question_ID INT`.
 
 
 EXAM STORED PROCEDURES  (owner: M2)
 ----------------------------------
-EXAM STORED PROCEDURES 
+EXAM STORED PROCEDURES
 
 sp_Exam_Generate @Course_ID int,@TF_Count int,@MCQ_Count int,@Duration int = 60,@New_Exam_ID int = null output
 sp_Exam_SubmitAnswers @Student_Name nvarchar(100),@Exam_ID int,@Answers dbo.Answer_List readonly
