@@ -40,7 +40,7 @@ BEGIN
     INSERT INTO dbo.ITI (ITI_Name)
     VALUES (LTRIM(RTRIM(@ITI_Name)));
 
-    SELECT SCOPE_IDENTITY() AS New_ITI_ID;
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS New_ITI_ID;
 END;
 GO
 
@@ -69,6 +69,11 @@ BEGIN
     UPDATE dbo.ITI
     SET ITI_Name = LTRIM(RTRIM(@ITI_Name))
     WHERE ITI_ID = @ITI_ID;
+
+    -- return the updated row (same columns as sp_ITI_Select)
+    SELECT ITI_ID, ITI_Name
+    FROM dbo.ITI
+    WHERE ITI_ID = @ITI_ID;
 END;
 GO
 
@@ -95,6 +100,9 @@ BEGIN
 
     DELETE FROM dbo.ITI
     WHERE ITI_ID = @ITI_ID;
+
+    -- number of deleted rows (1 on success)
+    SELECT @@ROWCOUNT AS Rows_Affected;
 END;
 GO
 

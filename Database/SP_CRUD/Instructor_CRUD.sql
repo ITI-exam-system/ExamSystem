@@ -47,7 +47,7 @@ BEGIN
     INSERT INTO dbo.Instructor (Instructor_Name, Email, Department_ID)
     VALUES (LTRIM(RTRIM(@Instructor_Name)), LTRIM(RTRIM(@Email)), @Department_ID);
 
-    SELECT SCOPE_IDENTITY() AS New_Instructor_ID;
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS New_Instructor_ID;
 END;
 GO
 
@@ -82,6 +82,11 @@ BEGIN
         Email           = LTRIM(RTRIM(@Email)),
         Department_ID   = @Department_ID
     WHERE Instructor_ID = @Instructor_ID;
+
+    -- return the updated row (same columns as sp_Instructor_Select)
+    SELECT Instructor_ID, Instructor_Name, Email, Department_ID
+    FROM dbo.Instructor
+    WHERE Instructor_ID = @Instructor_ID;
 END;
 GO
 
@@ -99,5 +104,8 @@ BEGIN
     BEGIN RAISERROR(N'Cannot delete this Instructor: still assigned to courses. Remove the assignments first.', 16, 1); RETURN; END;
 
     DELETE FROM dbo.Instructor WHERE Instructor_ID = @Instructor_ID;
+
+    -- number of deleted rows (1 on success)
+    SELECT @@ROWCOUNT AS Rows_Affected;
 END;
 GO

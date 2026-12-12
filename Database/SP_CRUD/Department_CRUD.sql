@@ -39,7 +39,7 @@ BEGIN
     INSERT INTO dbo.Department (Department_Name, Branch_ID)
     VALUES (LTRIM(RTRIM(@Department_Name)), @Branch_ID);
 
-    SELECT SCOPE_IDENTITY() AS New_Department_ID;
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS New_Department_ID;
 END;
 GO
 
@@ -65,6 +65,11 @@ BEGIN
     SET Department_Name = LTRIM(RTRIM(@Department_Name)),
         Branch_ID       = @Branch_ID
     WHERE Department_ID = @Department_ID;
+
+    -- return the updated row (same columns as sp_Department_Select)
+    SELECT Department_ID, Department_Name, Branch_ID
+    FROM dbo.Department
+    WHERE Department_ID = @Department_ID;
 END;
 GO
 
@@ -84,5 +89,8 @@ BEGIN
     BEGIN RAISERROR(N'Cannot delete this Department: it still has students, instructors or courses.', 16, 1); RETURN; END;
 
     DELETE FROM dbo.Department WHERE Department_ID = @Department_ID;
+
+    -- number of deleted rows (1 on success)
+    SELECT @@ROWCOUNT AS Rows_Affected;
 END;
 GO

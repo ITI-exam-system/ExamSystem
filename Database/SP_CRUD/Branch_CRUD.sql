@@ -43,7 +43,7 @@ BEGIN
     INSERT INTO dbo.Branch (Branch_Name, Location, ITI_ID)
     VALUES (LTRIM(RTRIM(@Branch_Name)), LTRIM(RTRIM(@Location)), @ITI_ID);
 
-    SELECT SCOPE_IDENTITY() AS New_Branch_ID;
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS New_Branch_ID;
 END;
 GO
 
@@ -74,6 +74,11 @@ BEGIN
         Location    = LTRIM(RTRIM(@Location)),
         ITI_ID      = @ITI_ID
     WHERE Branch_ID = @Branch_ID;
+
+    -- return the updated row (same columns as sp_Branch_Select)
+    SELECT Branch_ID, Branch_Name, Location, ITI_ID
+    FROM dbo.Branch
+    WHERE Branch_ID = @Branch_ID;
 END;
 GO
 
@@ -91,5 +96,8 @@ BEGIN
     BEGIN RAISERROR(N'Cannot delete this Branch: it still has departments.', 16, 1); RETURN; END;
 
     DELETE FROM dbo.Branch WHERE Branch_ID = @Branch_ID;
+
+    -- number of deleted rows (1 on success)
+    SELECT @@ROWCOUNT AS Rows_Affected;
 END;
 GO
