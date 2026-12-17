@@ -28,5 +28,4 @@ select
         C.Course_ID,
         C.Course_Name;
 end
-
-exec GetInstructorCourses @instructorid=4;
+go

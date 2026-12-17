@@ -1,6 +1,6 @@
 -- sp student exam answer 
 
-create procedure GetStudentExamAnswers
+create or alter procedure GetStudentExamAnswers
     @Exam_ID int,
     @Student_ID int
       as
@@ -20,6 +20,10 @@ create procedure GetStudentExamAnswers
             when SA.Selected_Choice_ID = MA.Correct_Choice_ID then 'Correct'
             ELSE 'Wrong'
            end as Answer_Status
+      from dbo.student_exam se
+  inner join dbo.student s
+        on se.student_ID =s.student_ID
+
 
     from dbo.Exam_Question EQ
 
@@ -44,10 +48,13 @@ create procedure GetStudentExamAnswers
         on MA.Correct_Choice_ID = ModelChoice.Choice_ID
 
     where EQ.Exam_ID = @Exam_ID
+    and se.student_id=@student_id
 
     order by EQ.Question_Order;
 end
+go  
 
+--test
 exec GetStudentExamAnswers @exam_id=5,@Student_ID=4;
 
 

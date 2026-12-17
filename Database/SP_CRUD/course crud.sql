@@ -22,18 +22,19 @@ end;
 
 --course insert stored procedure
 
-create procedure sp_course_insert 
-@course_id int,@course_name varchar(50),@dept_id int
+create or alter procedure sp_course_insert 
+@course_name nvarchar(100),@dept_id int
 as
 begin 
-insert into course(Course_ID,Course_Name,Department_ID)
+insert into course(Course_Name,Department_ID)
 values
-(@course_id,@course_name,@dept_id)
+(@course_name,@dept_id)
+select cast(scope_identity() as int) as new_course_id;
 end;
 
 --course update stored procedure
-create procedure sp_course_update
-@course_id int,@course_name varchar(50),@dept_id int
+create or alter procedure sp_course_update
+@course_id int,@course_name nvarchar(100),@dept_id int
 as 
 begin 
 update Course
@@ -41,12 +42,24 @@ set
 Course_Name=@course_name,
 Department_ID=@dept_id
 where Course_ID=@course_id
+
+if @@rowcount=0
+throw 50004,'course not found.update failed.',1;
 end;
+go
 
 --course delete stored procedure
-create procedure sp_course_delete @course_id int
+create or alter procedure sp_course_delete @course_id int
 as 
-begin
+begin try 
 delete from Course
 where Course_ID=@course_id
-end;
+if @@rowcount=0
+throw 50005,'course not found.delete failed.',1;
+end try
+begin catch 
+if error_number()=547
+throw 50006, 'cannot delete this course because related records exist.',1;
+throw;
+end catch
+go

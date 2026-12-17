@@ -24,9 +24,9 @@ insert into Student_Course(Student_ID,Course_ID)
 values
 (@student_id,@course_id) 
 end;
-
+go
 --sc update stored procedure
-create procedure sp_StudentCourse_update
+create or alter procedure sp_StudentCourse_update
 @old_student_id int ,@new_student_id int, @old_course_id int,@new_course_id int
 as 
 begin 
@@ -35,7 +35,10 @@ set
 Student_ID=@new_student_id,
 Course_ID=@new_course_id
 where Student_ID=@old_student_id and Course_ID=@old_course_id
+if @@rowcount=0
+throw 500011,'student course record not found.update failed.',1;
 end;
+go
 
 --sc delete stored procedure
 create procedure sp_StudentCourse_delete
@@ -44,6 +47,8 @@ as
 begin
 delete from Student_Course
 where Student_ID=@student_id and Course_ID=@course_id
+if @@rowcount=0
+throw 500012,'student course record not found.delete failed.',1;
 end;
-
+go
 

@@ -1,6 +1,6 @@
 -- sp course topic
 
-create procedure GetCourseTopics
+create or alter procedure GetCourseTopics
     @CourseID int
 as
 begin 
@@ -10,10 +10,10 @@ select
         T.Topic_ID,
         T.Topic_Name
    from Course C
-    inner join Topic T
+   left join Topic T
         on C.Course_ID = T.Course_ID
     where C.Course_ID = @CourseID;
 end
- 
+go
 
  
