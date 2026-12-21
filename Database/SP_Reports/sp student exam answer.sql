@@ -5,6 +5,17 @@ create or alter procedure GetStudentExamAnswers
     @Student_ID int
       as
      begin
+if not exists (
+        select 1
+        from dbo.Student_Exam
+        where Exam_ID = @Exam_ID
+          and Student_ID = @Student_ID
+    )
+    begin
+        raiserror('This student has not taken the specified exam.', 16, 1);
+        return;
+    end;
+
      select
         S.Student_ID,
         S.Student_Name,
@@ -24,30 +35,32 @@ create or alter procedure GetStudentExamAnswers
   inner join dbo.student s
         on se.student_ID =s.student_ID
 
-
-    from dbo.Exam_Question EQ
+    inner join dbo.Exam_Question EQ
+        on SE.Exam_ID = EQ.Exam_ID
 
    inner join dbo.Question Q
         on EQ.Question_ID = Q.Question_ID
 
-   inner join dbo.Student S
-        on S.Student_ID = @Student_ID
+   
 
-    left join  dbo.Student_Answer SA
-       on SA.Question_ID = Q.Question_ID
-        and SA.Exam_ID = EQ.Exam_ID
-        and SA.Student_ID = @Student_ID
+      left join dbo.Student_Answer SA
+        on  SA.Student_ID  = SE.Student_ID
+        and SA.Exam_ID     = SE.Exam_ID
+        and SA.Question_ID = Q.Question_ID
 
     left join dbo.Choice StudentChoice
         on SA.Selected_Choice_ID = StudentChoice.Choice_ID
+       and StudentChoice.Question_ID = Q.Question_ID
+
 
     left join dbo.Model_Answer MA
-        on Q.Question_ID = MA.Question_ID
+        on MA.Question_ID = Q.Question_ID
 
     left join dbo.Choice ModelChoice
         on MA.Correct_Choice_ID = ModelChoice.Choice_ID
+        and ModelChoice.Question_ID = Q.Question_ID
 
-    where EQ.Exam_ID = @Exam_ID
+    where SE.Exam_ID = @Exam_ID
     and se.student_id=@student_id
 
     order by EQ.Question_Order;

@@ -9,7 +9,7 @@ from Course c
         on c.Department_ID = D.Department_ID
     where c.Course_ID = @course_id
 end;
-
+go
 --course select stored procedure (all courses)
 create procedure sp_getallcourses
 as 
@@ -19,7 +19,7 @@ from Course c
  inner join Department D
         on c.Department_ID = D.Department_ID
 end;
-
+go
 --course insert stored procedure
 
 create or alter procedure sp_course_insert 
@@ -31,7 +31,7 @@ values
 (@course_name,@dept_id)
 select cast(scope_identity() as int) as new_course_id;
 end;
-
+go
 --course update stored procedure
 create or alter procedure sp_course_update
 @course_id int,@course_name nvarchar(100),@dept_id int

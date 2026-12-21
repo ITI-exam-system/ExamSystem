@@ -29,6 +29,6 @@ select
 
    where E.Exam_ID = @ExamID
 
-    order by Q.Question_ID, QC.Choice_ID;
+    order by EQ.Question_order, QC.Choice_ID;
 end
 go

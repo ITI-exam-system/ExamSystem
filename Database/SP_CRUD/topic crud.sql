@@ -61,7 +61,7 @@ begin
 delete from Topic
 where Topic_ID=@topic_id
 if @@rowcount=0
-throw 50008,'topic not found.update failed.',1;
+throw 50008,'topic not found.delete failed.',1;
 
 end;
 go

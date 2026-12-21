@@ -33,6 +33,7 @@ select
         and SE.Student_ID = S.Student_ID
 
     where S.Student_ID = @Student_ID
+     and SE.Score is not null
 
     group by
         S.Student_ID,
