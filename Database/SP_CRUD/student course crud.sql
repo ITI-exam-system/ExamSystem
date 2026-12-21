@@ -1,6 +1,6 @@
 -- student course crud
 --sc select stored procedure
-create procedure sp_AllStudentCourses
+create or alter procedure sp_AllStudentCourses
 as 
 begin
 select
@@ -14,9 +14,9 @@ sc.student_id,
 		inner join Course c
 		on sc.Course_ID=c.Course_ID
 		end;
-
+go
 --sc insert stored procedure
-create procedure sp_StudentCourse_insert 
+create or alter procedure sp_StudentCourse_insert 
 @student_id int,@course_id int
 as
 begin 
@@ -41,7 +41,7 @@ end;
 go
 
 --sc delete stored procedure
-create procedure sp_StudentCourse_delete
+create or alter procedure sp_StudentCourse_delete
 @student_id int,@course_id int
 as 
 begin
@@ -51,4 +51,3 @@ if @@rowcount=0
 throw 500012,'student course record not found.delete failed.',1;
 end;
 go
-

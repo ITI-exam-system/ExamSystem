@@ -1,6 +1,6 @@
 -- instructor course crud
 --ic select stored procedure
-create procedure sp_AllInstructorCourses
+create or alter procedure sp_AllInstructorCourses
 as 
 begin
 select
@@ -14,9 +14,9 @@ IC.Instructor_Id,
 		inner join Course c
 		on ic.Course_ID=c.Course_ID
 		end;
-
+go
 --ic insert stored procedure
-create procedure sp_InstructorCourse_insert 
+create or alter procedure sp_InstructorCourse_insert 
 @instructor_id int,@course_id int
 as
 begin 

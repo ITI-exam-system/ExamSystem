@@ -10,7 +10,7 @@ from topic t
     where t.Topic_ID = @topic_id
 end;
 
-
+go
 -- topic select stored procedure(all topics)
 create procedure sp_getalltopics
 as
@@ -21,7 +21,7 @@ from topic t
         on t.Course_ID = c.Course_ID
   
 end;
-
+go
 --topic insert stored procedure
 create or alter procedure sp_topic_insert 
 @topic_name nvarchar(100),@course_id int

@@ -2,7 +2,7 @@
 
 -- student select stored procedure
 
-create  procedure sp_student_select @std_id int
+create or alter procedure sp_student_select @std_id int
 as
 begin 
 select s.Student_ID,s.Student_Name,s.Email,s.Department_ID,d.Department_Name
@@ -14,7 +14,7 @@ end;
 go
 
 -- student select stored procedure (all student)
-create procedure sp_getallstudents
+create or alter procedure sp_getallstudents
 as
 begin 
 select s.Student_ID,s.Student_Name,s.Email,s.Department_ID,d.Department_Name
@@ -29,7 +29,7 @@ exec sp_student_select @std_id=10;
 
 
 --student insert stored procedure
-
+go
 create or alter procedure sp_student_insert 
 @std_name nvarchar(100),@std_email nvarchar(150),@dept_id int
 as
@@ -79,8 +79,3 @@ throw;
 end catch
 end;
 go
-
-
-
-
-
