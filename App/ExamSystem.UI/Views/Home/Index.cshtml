@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero card">
+    <h1>Online Examination System</h1>
+    <p class="muted">Take an exam, get your score immediately, and review every answer.</p>
+    <div class="actions">
+        <a class="btn" asp-controller="Exam" asp-action="Start">Start an exam</a>
+        <a class="btn btn-secondary" asp-controller="Admin" asp-action="Generate">Generate a new exam</a>
+    </div>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h2>1. Enter your details</h2>
+        <p class="muted">Type your full name exactly as registered and the exam number you were given.</p>
+    </div>
+    <div class="card">
+        <h2>2. Answer the questions</h2>
+        <p class="muted">True/False and multiple choice. You can leave a question unanswered. A timer counts down the exam duration.</p>
+    </div>
+    <div class="card">
+        <h2>3. See your result</h2>
+        <p class="muted">Your score, percentage and the correct answer of every question.</p>
+    </div>
+</section>

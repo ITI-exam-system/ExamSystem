@@ -1,0 +1,60 @@
+@model GenerateExamViewModel
+@{
+    ViewData["Title"] = "Generate exam";
+}
+
+<div class="page-head">
+    <h1>Generate an exam</h1>
+    <p class="muted">Choose one of the courses you teach, then set the exam. Questions are picked randomly from the course question bank.</p>
+</div>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+
+@if (Model.Courses.Count == 0)
+{
+    <div class="card empty">
+        You are not linked to any course yet, so there is nothing to generate.
+        Ask the administrator to assign courses to you.
+    </div>
+}
+else
+{
+    <form asp-controller="Admin" asp-action="Generate" method="post" novalidate>
+        <h2>1. Choose a course</h2>
+        <div class="course-grid">
+            @foreach (var course in Model.Courses)
+            {
+                <label class="course-card">
+                    <input type="radio" name="CourseId" value="@course.CourseId" checked="@(Model.CourseId == course.CourseId)" />
+                    <span class="course-name">@course.CourseName</span>
+                    <span class="muted small">@course.DepartmentName</span>
+                    <span class="course-stats">
+                        <span>&#128101; @course.StudentCount students</span>
+                        <span>&#128196; @course.ExamCount exams</span>
+                    </span>
+                </label>
+            }
+        </div>
+        <span asp-validation-for="CourseId" class="field-error"></span>
+
+        <h2 class="section-gap">2. Exam settings</h2>
+        <div class="card settings-card">
+            <div class="field">
+                <label asp-for="Composition"></label>
+                <select asp-for="Composition">
+                    <option value="3-7">3 True/False + 7 MCQ</option>
+                    <option value="4-6">4 True/False + 6 MCQ</option>
+                </select>
+                <span asp-validation-for="Composition" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="DurationMinutes"></label>
+                <input asp-for="DurationMinutes" type="number" min="1" max="600" inputmode="numeric" />
+                <span asp-validation-for="DurationMinutes" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn">Generate exam</button>
+        </div>
+    </form>
+}

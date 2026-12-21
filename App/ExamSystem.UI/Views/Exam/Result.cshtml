@@ -1,0 +1,64 @@
+@model ResultViewModel
+@{
+    ViewData["Title"] = "Result";
+}
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="card narrow">
+        <h1>Result</h1>
+        <div class="alert alert-error" role="alert">@Model.Error</div>
+        <a class="btn" asp-controller="Exam" asp-action="Index">Back to my exams</a>
+    </div>
+}
+else
+{
+    <div class="card score-card">
+        <div>
+            <h1>Result</h1>
+            <p class="muted">Student: <strong>@Model.StudentName</strong> &middot; Model @Model.ModelNo</p>
+        </div>
+        <div class="score">
+            <div class="score-main">@Model.Score <span class="muted">/ @Model.TotalDegree</span></div>
+            <div class="score-percent">@Model.PercentageText%</div>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill" style="width: @(Model.PercentageText)%"></div></div>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat stat-ok"><div class="stat-number">@Model.CorrectCount</div><div>Correct</div></div>
+        <div class="stat stat-bad"><div class="stat-number">@Model.WrongCount</div><div>Wrong</div></div>
+        <div class="stat stat-skip"><div class="stat-number">@Model.NotAnsweredCount</div><div>Not answered</div></div>
+    </div>
+
+    <div class="card">
+        <h2>Answer review</h2>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Question</th>
+                        <th>Your answer</th>
+                        <th>Correct answer</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Reviews)
+                    {
+                        <tr class="@(row.IsCorrect ? "row-correct" : "row-wrong")">
+                            <td>@row.Number</td>
+                            <td>@row.QuestionText</td>
+                            <td>@(row.SelectedAnswer ?? "Not answered")</td>
+                            <td>@(row.CorrectAnswer ?? "-")</td>
+                            <td>@(row.IsCorrect ? "Correct" : "Wrong")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a class="btn btn-secondary" asp-controller="Exam" asp-action="Index">Back to my exams</a>
+}

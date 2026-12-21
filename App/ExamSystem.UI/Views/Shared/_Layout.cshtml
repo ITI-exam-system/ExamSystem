@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Online Examination System</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">Online Examination System</a>
+            <nav class="nav">
+                @if (User.IsInRole(AppRoles.Student))
+                {
+                    <a asp-controller="Exam" asp-action="Index">My exams</a>
+                }
+                @if (User.IsInRole(AppRoles.Instructor))
+                {
+                    <a asp-controller="Admin" asp-action="Generate">Generate exam</a>
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="nav-user">
+                        @User.Identity?.Name
+                        <span class="badge">@(User.IsInRole(AppRoles.Instructor) ? "Instructor" : "Student")</span>
+                    </span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="nav-form">
+                        <button type="submit" class="nav-link-button">Sign out</button>
+                    </form>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        @if (TempData["Error"] is string tempError)
+        {
+            <div class="alert alert-error" role="alert">@tempError</div>
+        }
+        @if (TempData["Info"] is string tempInfo)
+        {
+            <div class="alert alert-info" role="status">@tempInfo</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">Online Examination System</div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,23 @@
+@model GeneratedExamViewModel
+@{
+    ViewData["Title"] = "Exam generated";
+}
+
+<div class="card narrow">
+    <h1>Exam generated</h1>
+    <div class="alert alert-success" role="status">
+        The exam was created for <strong>@Model.CourseName</strong>. Students enrolled in this course can now see it in "My exams".
+    </div>
+
+    <dl class="details">
+        <dt>Exam number</dt><dd>@Model.ExamId</dd>
+        <dt>Course</dt><dd>@Model.CourseName</dd>
+        <dt>Questions</dt><dd>@Model.QuestionCount</dd>
+        <dt>Total degree</dt><dd>@Model.TotalDegree</dd>
+        <dt>Duration</dt><dd>@Model.DurationMinutes minutes</dd>
+    </dl>
+
+    <div class="actions">
+        <a class="btn" asp-controller="Admin" asp-action="Generate">Generate another exam</a>
+    </div>
+</div>
