@@ -1,0 +1,81 @@
+@model TakeExamViewModel
+@{
+    ViewData["Title"] = "Exam - " + Model.CourseName;
+    var total = Model.Questions.Count;
+}
+
+<div class="card exam-header">
+    <div class="exam-header-main">
+        <div>
+            <h1>@Model.CourseName</h1>
+            <p class="muted">
+                <strong>@Model.StudentName</strong> &middot; Exam #@Model.ExamId &middot; Total degree: @Model.TotalDegree
+            </p>
+        </div>
+        <div class="timer-box">
+            <div class="muted">Time left</div>
+            <div id="timer" class="timer" data-minutes="@Model.DurationMinutes" data-key="examEnd:@Model.StudentId:@Model.ExamId">@Model.DurationMinutes:00</div>
+        </div>
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-text">
+            <span><strong id="answeredCount">0</strong> answered</span>
+            <span><strong id="remainingCount">@total</strong> remaining</span>
+        </div>
+        <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+        <div class="chips" aria-label="Question navigator">
+            @foreach (var q in Model.Questions)
+            {
+                <a class="chip" href="#q-@q.QuestionId" title="Go to question @q.Order">@q.Order</a>
+            }
+        </div>
+    </div>
+</div>
+
+<form id="examForm" asp-controller="Exam" asp-action="Submit" method="post">
+    <input type="hidden" name="ExamId" value="@Model.ExamId" />
+
+    @for (var i = 0; i < Model.Questions.Count; i++)
+    {
+        var question = Model.Questions[i];
+        <fieldset class="card question" id="q-@question.QuestionId">
+            <legend>
+                <span class="q-number">@(question.Order)</span>
+                <span class="q-text">@question.Text</span>
+                <span class="missing-tag">Not answered</span>
+                <span class="q-meta">@question.TypeName &middot; @question.Grade pt</span>
+            </legend>
+
+            <input type="hidden" name="Answers[@i].QuestionId" value="@question.QuestionId" />
+
+            @foreach (var choice in question.Choices)
+            {
+                <label class="choice">
+                    <input type="radio" name="Answers[@i].SelectedChoiceId" value="@choice.ChoiceId" />
+                    <span>@choice.Text</span>
+                </label>
+            }
+        </fieldset>
+    }
+
+    <div class="submit-row">
+        <button type="submit" id="submitBtn" class="btn">Submit exam</button>
+    </div>
+</form>
+
+<div id="confirmOverlay" class="modal-overlay" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+        <div class="modal-icon" aria-hidden="true">!</div>
+        <h2 id="confirmTitle">Unanswered questions</h2>
+        <p id="confirmText" class="muted"></p>
+        <div class="modal-actions">
+            <button type="button" id="confirmBack" class="btn btn-secondary">Go back</button>
+            <button type="button" id="confirmSubmit" class="btn btn-warning">Submit anyway</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/exam-timer.js" asp-append-version="true"></script>
+}

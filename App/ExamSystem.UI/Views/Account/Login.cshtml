@@ -1,0 +1,71 @@
+
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="auth">
+    <!-- Brand panel -->
+    <aside class="auth-brand">
+        <div class="auth-brand-top">
+            <span class="auth-brand-name">Online Examination System</span>
+        </div>
+
+        <div>
+            <h2>Exams made simple,<br />results made instant.</h2>
+            <ul class="auth-features">
+                <li>
+                    <span class="dot">&#9201;</span>
+                    <div>
+                        <strong>Live timer</strong>
+                        <small>Stay on track with a countdown while you answer.</small>
+                    </div>
+                </li>
+                <li>
+                    <span class="dot">&#9989;</span>
+                    <div>
+                        <strong>Instant correction</strong>
+                        <small>See your score and a full answer review right after you submit.</small>
+                    </div>
+                </li>
+                <li>
+                    <span class="dot">&#9881;</span>
+                    <div>
+                        <strong>Built for instructors too</strong>
+                        <small>Generate balanced exams for your courses in seconds.</small>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Form panel -->
+    <section class="auth-form">
+        <div class="auth-form-inner">
+            <h1>Welcome back</h1>
+            <p class="muted">Enter your university email to continue. We'll take you to the right place automatically.</p>
+
+            <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+
+                <div class="field">
+                    <label asp-for="Email">Email address</label>
+                    <div class="input-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path d="M3 6h18v12H3z M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+                        </svg>
+                        <input asp-for="Email" type="email" maxlength="150" autocomplete="email" placeholder="name@example.com" autofocus />
+                    </div>
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-block">Continue &rarr;</button>
+            </form>
+
+            <div class="role-hint">
+                <div><span class="pill pill-student">Student</span> Take exams and review your results</div>
+                <div><span class="pill pill-instructor">Instructor</span> Generate exams for your courses</div>
+            </div>
+        </div>
+    </section>
+</div>
