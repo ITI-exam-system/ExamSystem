@@ -24,8 +24,13 @@ public sealed class ExamController : AppController
     {
         try
         {
-            var exams = await _service.GetStudentExamsAsync(User.GetUserId());
-            return View(ExamMapper.ToDashboard(User.GetUserName(), exams));
+            var studentId = User.GetUserId();
+            var exams     = await _service.GetStudentExamsAsync(studentId);
+            var courses   = await _service.GetStudentCoursesAsync(studentId);
+
+            var model = ExamMapper.ToDashboard(User.GetUserName(), exams);
+            model.Courses = courses.ToList();
+            return View(model);
         }
         catch (ExamServiceException ex)
         {
@@ -38,18 +43,24 @@ public sealed class ExamController : AppController
     }
 
     [HttpGet]
-    public async Task<IActionResult> Take(int examId)
+    public async Task<IActionResult> Take(int courseId, int examId)
     {
         try
         {
             var studentId = User.GetUserId();
 
+            var courses = await _service.GetStudentCoursesAsync(studentId);
+            if (!courses.Any(c => c.CourseId == courseId))
+            {
+                TempData["Error"] = "You are not enrolled in the selected course.";
+                return RedirectToAction(nameof(Index));
+            }
+
             var exam = await _service.GetExamQuestionsAsync(examId);
 
-            var courses = await _service.GetStudentCoursesAsync(studentId);
-            if (!courses.Any(c => c.CourseId == exam.CourseId))
+            if (exam.CourseId != courseId)
             {
-                TempData["Error"] = "This exam is not available for you.";
+                TempData["Error"] = "This exam ID does not belong to the selected course.";
                 return RedirectToAction(nameof(Index));
             }
 

@@ -1,4 +1,3 @@
-
 @model StudentDashboardViewModel
 @{
     ViewData["Title"] = "My exams";
@@ -6,7 +5,7 @@
 
 <div class="page-head">
     <h1>Hello, @Model.StudentName</h1>
-    <p class="muted">Enter your exam ID to start an exam, or review your previous results.</p>
+    <p class="muted">Choose your course and enter the exam ID to start an exam, or review your previous results.</p>
 </div>
 
 @if (!string.IsNullOrEmpty(Model.Error))
@@ -19,23 +18,41 @@ else
         <h2>Start an exam</h2>
 
         <div class="card narrow">
-            <p class="muted">Enter the exam number provided to you.</p>
+            @if (Model.Courses.Count == 0)
+            {
+                <p class="muted">You are not enrolled in any course yet.</p>
+            }
+            else
+            {
+                <p class="muted">Choose the course, then enter the exam ID provided to you.</p>
 
-            <form asp-controller="Exam" asp-action="Take" method="get">
-                <div class="field">
-                    <label for="examId">Exam ID</label>
-                    <input type="number"
-                           id="examId"
-                           name="examId"
-                           min="1"
-                           required
-                           placeholder="Enter exam ID" />
-                </div>
+                <form asp-controller="Exam" asp-action="Take" method="get">
+                    <div class="field">
+                        <label for="courseId">Course</label>
+                        <select id="courseId" name="courseId" required>
+                            <option value="">Choose your course...</option>
+                            @foreach (var c in Model.Courses)
+                            {
+                                <option value="@c.CourseId">@c.CourseName</option>
+                            }
+                        </select>
+                    </div>
 
-                <button type="submit" class="btn btn-block">
-                    Start exam &rarr;
-                </button>
-            </form>
+                    <div class="field">
+                        <label for="examId">Exam ID</label>
+                        <input type="number"
+                               id="examId"
+                               name="examId"
+                               min="1"
+                               required
+                               placeholder="Enter exam ID" />
+                    </div>
+
+                    <button type="submit" class="btn btn-block">
+                        Start exam &rarr;
+                    </button>
+                </form>
+            }
         </div>
     </section>
 

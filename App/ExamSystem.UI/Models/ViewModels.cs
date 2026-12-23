@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using ExamSystem.BLL.Dtos;
 
 namespace ExamSystem.UI.Models;
 
@@ -19,6 +20,7 @@ public sealed class StudentDashboardViewModel
     public List<AvailableExamViewModel> Available { get; set; } = new();
     public List<ExamResultRowViewModel> Results { get; set; } = new();
     public string? Error { get; set; }
+    public List<StudentCourseDto> Courses { get; set; } = new();
 }
 
 public sealed class AvailableExamViewModel
